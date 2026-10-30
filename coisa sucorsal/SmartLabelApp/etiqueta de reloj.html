@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartLabel Studio Pro - Etiquetas de Ubicación (Relojes)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+        }
+
+        /* Dimensiones de la etiqueta en pantalla (57x40mm) */
+        .label-card {
+            width: 57mm;
+            height: 38.5mm;
+            padding: 2mm 3mm;
+            box-sizing: border-box;
+            background: #ffffff;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            border: 1px solid #cbd5e1;
+            text-align: center;
+        }
+
+        /* AISLAMIENTO ABSOLUTO PARA IMPRESIÓN TÉRMICA (57x40mm) */
+        @media print {
+            @page {
+                size: 57mm 40mm;
+                margin: 0 !important;
+            }
+            
+            html, body {
+                width: 57mm !important;
+                height: 40mm !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+                overflow: hidden !important;
+            }
+
+            body * {
+                visibility: hidden !important;
+            }
+
+            #labelsContainer, #labelsContainer * {
+                visibility: visible !important;
+            }
+
+            #labelsContainer {
+                position: absolute !important;
+                left: 0 !important;
+                top: 0 !important;
+                width: 57mm !important;
+                display: block !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            .label-card {
+                width: 57mm !important;
+                height: 38.5mm !important;
+                padding: 2mm 3mm !important;
+                box-sizing: border-box !important;
+                margin: 0 !important;
+                border: none !important;
+                box-shadow: none !important;
+                page-break-after: always !important;
+                break-after: page !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+                overflow: hidden !important;
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: center !important;
+                align-items: center !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-100 pb-12 flex flex-col justify-between">
+
+    <div>
+        <!-- BARRA SUPERIOR COMERCIAL -->
+        <header class="no-print bg-slate-950 text-white py-4 px-6 shadow-xl border-b border-slate-800 mb-8">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="bg-blue-600 p-2.5 rounded-lg font-black text-white text-sm tracking-wider shadow-md">SL</div>
+                    <div>
+                        <h1 class="text-lg font-bold tracking-wide text-white">SmartLabel Studio Pro <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded ml-2 border border-blue-500/30">Ubicación de Relojes</span></h1>
+                        <p class="text-xs text-slate-400">Edición Térmica Profesional (57x40mm)</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span id="totalBadge" class="bg-blue-600 text-white text-xs px-3 py-1.5 rounded-full font-bold shadow">0 Etiquetas en cola</span>
+                    
+                    <button onclick="loadBatch('RELOJES')" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg font-semibold text-xs transition-all shadow">
+                        Cargar Lote Relojes
+                    </button>
+                    <button onclick="clearBatch()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-2 rounded-lg font-semibold text-xs transition-all border border-slate-700">
+                        Vaciar Cola
+                    </button>
+                    <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg font-semibold text-xs flex items-center gap-2 shadow-lg transition-all active:scale-95">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                        Imprimir Lote
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- FORMULARIO DE CREACIÓN -->
+            <section class="no-print bg-slate-900 p-6 rounded-2xl shadow-xl border border-slate-800 h-fit space-y-6">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-100 mb-1 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Añadir Ubicación Manual
+                    </h2>
+                    <p class="text-xs text-slate-400">Configura el código o descripción para marcar el lugar.</p>
+                </div>
+
+                <form id="labelForm" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-400 mb-1">Código / Descripción de Ubicación</label>
+                        <input type="text" id="inputName" required placeholder="Ej: L-ZH1723" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg focus:ring-2 focus:ring-blue-500 text-sm text-white placeholder-slate-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-400 mb-1">Cantidad de Etiquetas</label>
+                        <input type="number" id="inputQty" min="1" value="1" required class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg focus:ring-2 focus:ring-blue-500 text-sm font-bold text-white">
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium py-2.5 rounded-lg text-sm transition-all shadow-lg">
+                        + Agregar a la Cola
+                    </button>
+                </form>
+
+                <!-- TARJETA DE LICENCIA -->
+                <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl text-xs space-y-2">
+                    <div class="font-bold text-slate-200 uppercase tracking-wide flex items-center justify-between">
+                        <span>Licencia de Software</span>
+                        <span class="text-emerald-400 font-extrabold">● Activa</span>
+                    </div>
+                    <p class="text-slate-400">Este producto y sus derechos de autor están legalmente reservados y desarrollados por:</p>
+                    <p class="font-extrabold text-blue-400 text-sm">Jorge Alberto Parejo Landinez</p>
+                </div>
+            </section>
+
+            <!-- VISTA PREVIA Y GESTOR -->
+            <section class="lg:col-span-2 space-y-4">
+                <div class="no-print bg-slate-900 border border-slate-800 p-4 rounded-xl flex justify-between items-center shadow-md">
+                    <div>
+                        <h3 id="batchTitle" class="font-bold text-slate-100">Cola de Impresión Activa (Relojes - Ubicación)</h3>
+                        <p class="text-xs text-slate-400">Etiquetas optimizadas para marcar estanterías y ubicaciones de mercancía.</p>
+                    </div>
+                </div>
+
+                <!-- CONTENEDOR DE PRODUCTOS -->
+                <div id="productsManagerList" class="no-print space-y-3 max-h-[420px] overflow-y-auto pr-1"></div>
+
+                <div class="border-t border-slate-800 pt-6 mt-6">
+                    <h4 class="no-print text-sm font-bold text-slate-400 mb-4 uppercase tracking-wider">Vista Previa Real de Impresión:</h4>
+                    <div id="labelsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="no-print max-w-7xl mx-auto px-4 w-full mt-12 text-center border-t border-slate-800 pt-6 text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-2">
+        <div>SmartLabel Studio™ — Todos los derechos reservados.</div>
+        <div class="font-semibold text-slate-400">Desarrollado y Licenciado por: <span class="text-blue-400 font-bold">Jorge Alberto Parejo Landinez</span></div>
+    </footer>
+
+    <script>
+        // --- BASE DE DATOS DE RELOJES (UBICACIÓN) --- //
+        const relojesData = [
+            { name: "L-ZH002 RELOJ CON LUCES LED", qty: 1 },
+            { name: "L-ZH005 RELOJ CON LUCES LED", qty: 1 },
+            { name: "L-ZH012 RELOJ CON LUCES LED", qty: 1 },
+            { name: "L-ZH019 RELOJ CON LUCES LED", qty: 1 },
+            { name: "L-ZH034 RELOJ CON LUCES LED", qty: 1 },
+            { name: "L-ZH1713 RELOJ CON LUCES LED", qty: 1 },
+            { name: "L-ZH1723 RELOJ CON LUCES LED", qty: 1 },
+            { name: "L-ZH1809 RELOJ CON LUCES LED", qty: 1 },
+            { name: "ZH00260 RELOJ NEGRO NUMEROS 60CM", qty: 1 },
+            { name: "ZH005 RELOJ", qty: 1 },
+            { name: "ZH012 RELOJ AGUJA 60CM", qty: 1 },
+            { name: "ZH01960 RELOJ ROMANO 60CM", qty: 1 },
+            { name: "ZH034 RELOJ", qty: 1 },
+            { name: "ZH049 RELOJ", qty: 1 },
+            { name: "ZH171360 RELOJ DE 60CM 1713", qty: 1 },
+            { name: "RELOJ ZH171660", qty: 1 },
+            { name: "ZH1723 RELOJ 2360CM", qty: 1 },
+            { name: "ZH1809 RELOJ", qty: 1 },
+            { name: "P-ZH002 RELOJ DECORATIVO", qty: 1 },
+            { name: "P-ZH005 RELOJ DECORATIVO", qty: 1 },
+            { name: "P-ZH012 RELOJ DECORATIVO", qty: 1 },
+            { name: "P-ZH019 RELOJ DECORATIVO", qty: 1 },
+            { name: "P-ZH034 RELOJ DECORATIVO", qty: 1 },
+            { name: "P-ZH1713 RELOJ DECORATIVO", qty: 1 },
+            { name: "P-ZH1723 RELOJ DECORATIVO", qty: 1 },
+            { name: "P-ZH1809 RELOJ DECORATIVO", qty: 1 }
+        ];
+
+        let products = JSON.parse(JSON.stringify(relojesData));
+
+        function loadBatch(type) {
+            const batchTitle = document.getElementById('batchTitle');
+            if (type === 'RELOJES') {
+                products = JSON.parse(JSON.stringify(relojesData));
+                batchTitle.innerText = "Cola de Impresión Activa (Relojes - Ubicación)";
+            }
+            renderApp();
+        }
+
+        function clearBatch() {
+            products = [];
+            renderApp();
+        }
+
+        function renderApp() {
+            const managerList = document.getElementById('productsManagerList');
+            const labelsContainer = document.getElementById('labelsContainer');
+            
+            managerList.innerHTML = '';
+            labelsContainer.innerHTML = '';
+
+            let totalEtiquetasCount = 0;
+
+            if (products.length === 0) {
+                managerList.innerHTML = `
+                    <div class="bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-800 text-center text-slate-400 text-xs">
+                        No hay ubicaciones en la cola de impresión. Carga el lote o agrega una nueva manualmente.
+                    </div>
+                `;
+            }
+
+            products.forEach((prod, index) => {
+                totalEtiquetasCount += parseInt(prod.qty);
+
+                const controlCard = document.createElement('div');
+                controlCard.className = "bg-slate-900 p-3 rounded-xl shadow-sm border border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3";
+                controlCard.innerHTML = `
+                    <div class="overflow-hidden flex-1 w-full sm:w-auto">
+                        <div class="font-bold text-slate-200 text-sm truncate">${prod.name}</div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-800">
+                        <!-- Selector de Cantidad -->
+                        <div class="flex items-center border border-slate-700 rounded-lg bg-slate-950">
+                            <button onclick="updateQty(${index}, -1)" class="px-2 py-0.5 text-slate-300 hover:bg-slate-800 font-bold text-xs">-</button>
+                            <span class="px-2 text-xs font-bold text-white">${prod.qty}</span>
+                            <button onclick="updateQty(${index}, 1)" class="px-2 py-0.5 text-slate-300 hover:bg-slate-800 font-bold text-xs">+</button>
+                        </div>
+
+                        <!-- Eliminar -->
+                        <button onclick="removeProduct(${index})" class="text-rose-400 hover:text-rose-300 p-1" title="Eliminar de la cola">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                        </button>
+                    </div>
+                `;
+                managerList.appendChild(controlCard);
+
+                for (let i = 0; i < prod.qty; i++) {
+                    const labelDiv = document.createElement('div');
+                    labelDiv.className = "flex flex-col items-center";
+                    labelDiv.innerHTML = `
+                        <div class="label-card">
+                            <!-- Código de Ubicación Grande y Centrado -->
+                            <div class="text-center font-black text-[16pt] uppercase text-slate-950 leading-tight tracking-tight px-2">
+                                ${prod.name}
+                            </div>
+                        </div>
+                    `;
+                    labelsContainer.appendChild(labelDiv);
+                }
+            });
+
+            document.getElementById('totalBadge').innerText = `${totalEtiquetasCount} Etiqueta(s) en total`;
+        }
+
+        function updateQty(index, change) {
+            products[index].qty += change;
+            if (products[index].qty < 1) products[index].qty = 1;
+            renderApp();
+        }
+
+        function removeProduct(index) {
+            products.splice(index, 1);
+            renderApp();
+        }
+
+        document.getElementById('labelForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newProd = {
+                name: document.getElementById('inputName').value.toUpperCase(),
+                qty: parseInt(document.getElementById('inputQty').value) || 1
+            };
+            products.push(newProd);
+            renderApp();
+            this.reset();
+            document.getElementById('inputQty').value = '1';
+        });
+
+        window.onload = renderApp;
+    </script>
+</body>
+</html>

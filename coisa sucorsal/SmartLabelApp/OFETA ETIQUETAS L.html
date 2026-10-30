@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Etiquetas 58mm x 32mm - Variante 2</title>
+<style>
+    @page {
+        size: 58mm 32mm;
+        margin: 0;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    html, body {
+        width: 58mm;
+        height: 32mm;
+        margin: 0;
+        padding: 0;
+        background-color: #ffffff;
+    }
+
+    /* Etiqueta individual */
+    .label {
+        width: 58mm;
+        height: 32mm;
+        padding: 1.5mm 2.5mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: #ffffff;
+        page-break-after: always;
+        break-after: page;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        overflow: hidden;
+    }
+
+    @media screen {
+        body {
+            background-color: #cbd5e1;
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            height: auto;
+        }
+        .label {
+            border: 1px dashed #64748b;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+        }
+    }
+
+    /* Banda Superior */
+    .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #000000;
+        color: #ffffff;
+        padding: 2px 5px;
+        border-radius: 3px;
+    }
+
+    .code {
+        font-size: 13.5pt;
+        font-weight: 900;
+        color: #ffffff;
+        letter-spacing: -0.3px;
+    }
+
+    .badge {
+        background: #ffffff;
+        color: #000000;
+        font-size: 8.5pt;
+        font-weight: 900;
+        padding: 1px 4px;
+        border-radius: 2px;
+    }
+
+    /* Fila de Precio Anterior */
+    .mid-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 2px;
+    }
+
+    .old-label {
+        font-size: 8.5pt;
+        font-weight: 900;
+        color: #000000;
+    }
+
+    .old-price {
+        font-size: 11pt;
+        font-weight: 900;
+        text-decoration: line-through;
+        color: #000000;
+    }
+
+    /* Fila de Precio Oferta */
+    .bottom-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-top: 2.5px solid #000000;
+        padding-top: 1mm;
+    }
+
+    .offer-label {
+        font-size: 10pt;
+        font-weight: 900;
+        color: #000000;
+    }
+
+    .offer-price {
+        font-size: 21pt;
+        font-weight: 900;
+        color: #000000;
+        line-height: 1;
+        letter-spacing: -0.5px;
+    }
+</style>
+</head>
+<body>
+
+<!-- ETIQUETA 1: L20W/N -->
+<div class="label">
+    <div class="top-bar">
+        <span class="code">L20W / N</span>
+        <span class="badge">-20% OFF</span>
+    </div>
+    <div class="mid-bar">
+        <span class="old-label">ANTES:</span>
+        <span class="old-price">$21,56</span>
+    </div>
+    <div class="bottom-bar">
+        <span class="offer-label">OFERTA</span>
+        <span class="offer-price">$17,25</span>
+    </div>
+</div>
+
+<!-- ETIQUETA 2: L20W/B -->
+<div class="label">
+    <div class="top-bar">
+        <span class="code">L20W / B</span>
+        <span class="badge">-20% OFF</span>
+    </div>
+    <div class="mid-bar">
+        <span class="old-label">ANTES:</span>
+        <span class="old-price">$21,56</span>
+    </div>
+    <div class="bottom-bar">
+        <span class="offer-label">OFERTA</span>
+        <span class="offer-price">$17,25</span>
+    </div>
+</div>
+
+<!-- ETIQUETA 3: L30W/N -->
+<div class="label">
+    <div class="top-bar">
+        <span class="code">L30W / N</span>
+        <span class="badge">-20% OFF</span>
+    </div>
+    <div class="mid-bar">
+        <span class="old-label">ANTES:</span>
+        <span class="old-price">$29,21</span>
+    </div>
+    <div class="bottom-bar">
+        <span class="offer-label">OFERTA</span>
+        <span class="offer-price">$23,37</span>
+    </div>
+</div>
+
+<!-- ETIQUETA 4: L30W/B -->
+<div class="label">
+    <div class="top-bar">
+        <span class="code">L30W / B</span>
+        <span class="badge">-20% OFF</span>
+    </div>
+    <div class="mid-bar">
+        <span class="old-label">ANTES:</span>
+        <span class="old-price">$29,21</span>
+    </div>
+    <div class="bottom-bar">
+        <span class="offer-label">OFERTA</span>
+        <span class="offer-price">$23,37</span>
+    </div>
+</div>
+
+<!-- ETIQUETA 5: L50W/N -->
+<div class="label">
+    <div class="top-bar">
+        <span class="code">L50W / N</span>
+        <span class="badge">-20% OFF</span>
+    </div>
+    <div class="mid-bar">
+        <span class="old-label">ANTES:</span>
+        <span class="old-price">$38,09</span>
+    </div>
+    <div class="bottom-bar">
+        <span class="offer-label">OFERTA</span>
+        <span class="offer-price">$30,47</span>
+    </div>
+</div>
+
+<!-- ETIQUETA 6: L50W/B -->
+<div class="label">
+    <div class="top-bar">
+        <span class="code">L50W / B</span>
+        <span class="badge">-20% OFF</span>
+    </div>
+    <div class="mid-bar">
+        <span class="old-label">ANTES:</span>
+        <span class="old-price">$38,09</span>
+    </div>
+    <div class="bottom-bar">
+        <span class="offer-label">OFERTA</span>
+        <span class="offer-price">$30,47</span>
+    </div>
+</div>
+
+<!-- ETIQUETA 7: L70W/N -->
+<div class="label">
+    <div class="top-bar">
+        <span class="code">L70W / N</span>
+        <span class="badge">-20% OFF</span>
+    </div>
+    <div class="mid-bar">
+        <span class="old-label">ANTES:</span>
+        <span class="old-price">$49,50</span>
+    </div>
+    <div class="bottom-bar">
+        <span class="offer-label">OFERTA</span>
+        <span class="offer-price">$39,60</span>
+    </div>
+</div>
+
+<!-- ETIQUETA 8: L70W/B -->
+<div class="label">
+    <div class="top-bar">
+        <span class="code">L70W / B</span>
+        <span class="badge">-20% OFF</span>
+    </div>
+    <div class="mid-bar">
+        <span class="old-label">ANTES:</span>
+        <span class="old-price">$49,50</span>
+    </div>
+    <div class="bottom-bar">
+        <span class="offer-label">OFERTA</span>
+        <span class="offer-price">$39,60</span>
+    </div>
+</div>
+
+</body>
+</html>
